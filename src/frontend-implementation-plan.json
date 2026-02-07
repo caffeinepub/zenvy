@@ -1,0 +1,429 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Zenvy mobile-first storefront (pages, catalog UI, cart, policies)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Add a site-wide responsive layout with header navigation (Zenvy brand, Home/Shop/About/Contact) and a cart entrypoint showing item count.",
+      "acceptanceCriteria": [
+        "Header is present on all pages and works on mobile and desktop.",
+        "Navigation links route to the required pages without full page reloads.",
+        "Cart entrypoint (icon or text) is visible on all pages and indicates current cart item count (0+)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app shell with client-side routing, rendering a shared Layout that includes the header nav + cart entrypoint and wraps all pages."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Implement the responsive, mobile-first page layout with consistent spacing/typography; include Header and Footer regions shared across all routes. Use shadcn-ui building blocks for layout primitives as appropriate. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "create",
+          "description": "Implement the storefront header with brand name “Zenvy”, primary nav links, and a cart entrypoint showing current cart count. Use shadcn-ui components (e.g., Button, Sheet/Drawer, Navigation/Menu) to support responsive header behavior. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/cart/useCart.ts",
+          "operation": "create",
+          "description": "Add a cart state hook/context exposing cart item count for the header, with client-side persistence and safe accessors for count."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Create all required pages and routes (9 pages) and add a footer on all pages with social and policy links.",
+      "acceptanceCriteria": [
+        "All 9 pages exist and are reachable via routes.",
+        "Footer appears on all pages and includes links to Shipping Policy, Refund Policy, Privacy Policy, Terms of Service.",
+        "Social links are present in the footer (use clearly labeled placeholder URLs if no real links are provided)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register routes for: Home, Shop/Products, Product Detail, About, Contact, Shipping Policy, Refund Policy, Privacy Policy, Terms of Service; ensure Layout applies to all routes."
+        },
+        {
+          "path": "frontend/src/components/Footer.tsx",
+          "operation": "create",
+          "description": "Implement a clean footer with placeholder social links and links to Shipping/Refund/Privacy/Terms pages; ensure consistent typography/spacing. Use shadcn-ui components for links/buttons as appropriate. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Add the Home page route component (structure filled in under REQ-3)."
+        },
+        {
+          "path": "frontend/src/pages/ShopPage.tsx",
+          "operation": "create",
+          "description": "Add the Shop/Products listing page route component (details under REQ-4)."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "create",
+          "description": "Add the Product Detail page route component (details under REQ-5)."
+        },
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "create",
+          "description": "Add the About Us page route component (details under REQ-8)."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "create",
+          "description": "Add the Contact Us page route component (details under REQ-9)."
+        },
+        {
+          "path": "frontend/src/pages/ShippingPolicyPage.tsx",
+          "operation": "create",
+          "description": "Add the Shipping Policy page route component (policy content under REQ-10)."
+        },
+        {
+          "path": "frontend/src/pages/RefundPolicyPage.tsx",
+          "operation": "create",
+          "description": "Add the Refund Policy page route component (policy content under REQ-10)."
+        },
+        {
+          "path": "frontend/src/pages/PrivacyPolicyPage.tsx",
+          "operation": "create",
+          "description": "Add the Privacy Policy page route component (policy content under REQ-10)."
+        },
+        {
+          "path": "frontend/src/pages/TermsOfServicePage.tsx",
+          "operation": "create",
+          "description": "Add the Terms of Service page route component (policy content under REQ-10)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build the Home page marketing layout (hero with exact copy, CTAs to Shop, featured + trending product sections, and benefits icons section).",
+      "acceptanceCriteria": [
+        "Hero headline, subheading, and both CTAs match the exact provided text.",
+        "Both CTAs navigate to the Shop/Products page.",
+        "Benefits section displays all four labels with accompanying icons.",
+        "Featured product section and Trending Now section render product cards sourced from the product catalog."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Implement hero (exact headline/subheading text) with “Shop Now” and “Explore Products” CTAs routing to Shop; add Featured Products, Benefits (4 items), and “Trending Now” sections using catalog data."
+        },
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable product card showing image, title, and price, and linking to product detail; use shadcn-ui Card/Button components for consistent styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/BenefitsSection.tsx",
+          "operation": "create",
+          "description": "Create the benefits section rendering four labeled benefit items (Smart Design, Easy to Use, Fast Shipping, Trusted Quality) with accompanying icons sourced from the generated benefit icon set image. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/catalog/useCatalog.ts",
+          "operation": "create",
+          "description": "Add a catalog data hook (e.g., React Query) to load products for Home/Shop and single product for detail, using the existing backend connection provided by core-infrastructure. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement the Shop/Products page with a clean product listing grid showing image, name, price, and navigation to product detail.",
+      "acceptanceCriteria": [
+        "Products page shows a product listing with at least the featured product included.",
+        "Each product card shows image, title, and price.",
+        "Selecting a product navigates to its product detail page."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ShopPage.tsx",
+          "operation": "modify",
+          "description": "Implement a mobile-first product grid/list using ProductCard and catalog data; keep UI minimal (optional non-invasive sorting/filtering only if it remains simple)."
+        },
+        {
+          "path": "frontend/src/components/ProductGrid.tsx",
+          "operation": "create",
+          "description": "Add a responsive grid component to layout ProductCard items consistently across screen sizes."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure Shop route is wired to the header nav links and is reachable from Home CTAs without full page reloads."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create the featured Product Detail page (gallery, exact product name, price, benefits bullets, Add to Cart/Buy Now, trust badges, FAQ accordion).",
+      "acceptanceCriteria": [
+        "Product title matches exactly “Zenvy™ Smart Motion Sensor LED Night Light”.",
+        "Image gallery supports viewing multiple images (thumbnail strip or carousel) on mobile and desktop.",
+        "Benefits list includes all five bullets with the same wording.",
+        "Add to Cart adds the item to cart and updates cart count.",
+        "Buy Now takes the user to a checkout-like confirmation flow (in-app) without requiring external integrations; if payments are not implemented, it must clearly indicate it is a demo/placeholder step while still feeling professional.",
+        "Trust badges are visible near the primary purchase actions.",
+        "FAQ section includes at least 3 questions with expandable answers."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "modify",
+          "description": "Implement product detail UI bound to catalog data: title (must match), price, short description, benefits bullets (exact text), Add to Cart/Buy Now actions, trust badges, and FAQ section."
+        },
+        {
+          "path": "frontend/src/components/ProductGallery.tsx",
+          "operation": "create",
+          "description": "Create a mobile-friendly image gallery (thumbnail strip or carousel) for multiple product images sourced from static generated assets; use shadcn-ui components where helpful (e.g., Carousel/Tabs/Dialog). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/FAQAccordion.tsx",
+          "operation": "create",
+          "description": "Implement an expandable FAQ section (minimum 3 Q&A entries) using shadcn-ui Accordion for accessible expand/collapse behavior. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/TrustBadges.tsx",
+          "operation": "create",
+          "description": "Render trust badges (Secure Payment, Fast Shipping) near purchase actions using the generated trust badge image asset."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPlaceholderPage.tsx",
+          "operation": "create",
+          "description": "Add a professional in-app checkout-like confirmation page used by Buy Now, clearly indicating demo/placeholder payment while confirming items and totals."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire a route for the checkout-like confirmation flow used by “Buy Now” so navigation stays in-app."
+        },
+        {
+          "path": "frontend/src/cart/useCart.ts",
+          "operation": "modify",
+          "description": "Add cart actions used by Product Detail (add item, compute subtotal, and provide count updates for header)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement a minimal cart system with add/update/remove, persistence across refresh, subtotal display, and a cart UI reachable from the header.",
+      "acceptanceCriteria": [
+        "User can add product to cart from product detail page.",
+        "User can increase/decrease quantity and remove items from the cart UI.",
+        "Cart state persists after page refresh.",
+        "Cart subtotal is displayed (sum of item price * quantity)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/cart/useCart.ts",
+          "operation": "modify",
+          "description": "Implement cart state model with add/remove/update quantity, subtotal calculation, and localStorage (or equivalent) persistence across refresh."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "create",
+          "description": "Create a cart page UI showing line items with quantity controls, remove actions, and subtotal; use shadcn-ui Table/Button/Input components for a clean, mobile-friendly cart experience. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add a route for the cart page and ensure the header cart entrypoint navigates to it without full page reloads."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Wire the cart entrypoint click behavior to open the cart page (or cart drawer if chosen) and ensure it shows current cart item count."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Build the About Us page with premium, mobile-friendly typography describing Zenvy as a modern brand for smart, useful, affordable products.",
+      "acceptanceCriteria": [
+        "About page includes a clear brand description aligned with the provided description.",
+        "Layout remains minimal, premium, and readable on mobile."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "modify",
+          "description": "Add clean, premium About content describing Zenvy as a modern e-commerce brand focused on smart, useful, affordable everyday products; ensure readable mobile typography and spacing."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Ensure consistent section spacing/typography styles apply to informational pages like About."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Implement Contact Us page with validated form (name/email/message), success state, and submission via backend capability (storage handled server-side).",
+      "acceptanceCriteria": [
+        "Contact form validates required fields (name, email, message) on the client.",
+        "Submitting the form shows a success confirmation and clears the form.",
+        "Backend stores contact messages and provides a query method to list recent messages for verification/testing."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Implement contact form with client-side required-field validation and a clear success state that clears the form after submission; use shadcn-ui Form/Input/Textarea/Button components for consistent UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/backend/client.ts",
+          "operation": "create",
+          "description": "Create a small frontend backend-client wrapper using core-infrastructure to call the backend capability for submitting contact messages and (optionally) listing submissions for verification/testing. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Wire the form submit action to the backend client submission function and handle loading/error/success states without introducing authentication requirements."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Create Shipping/Refund/Privacy/Terms policy pages with professional plain-English text, consistent typography, and footer links.",
+      "acceptanceCriteria": [
+        "All four policy pages exist with clearly titled sections and readable formatting.",
+        "Footer policy links navigate to the correct pages.",
+        "Policy pages render well on small screens (no horizontal scrolling, comfortable line length)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ShippingPolicyPage.tsx",
+          "operation": "modify",
+          "description": "Add professional plain-English Shipping Policy content with clear headings and readable formatting."
+        },
+        {
+          "path": "frontend/src/pages/RefundPolicyPage.tsx",
+          "operation": "modify",
+          "description": "Add professional plain-English Refund Policy content with clear headings and readable formatting."
+        },
+        {
+          "path": "frontend/src/pages/PrivacyPolicyPage.tsx",
+          "operation": "modify",
+          "description": "Add professional plain-English Privacy Policy content with clear headings and readable formatting."
+        },
+        {
+          "path": "frontend/src/pages/TermsOfServicePage.tsx",
+          "operation": "modify",
+          "description": "Add professional plain-English Terms of Service content with clear headings and readable formatting."
+        },
+        {
+          "path": "frontend/src/components/Footer.tsx",
+          "operation": "modify",
+          "description": "Ensure footer policy links navigate to the corresponding policy routes and remain present across all pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Apply a coherent Zenvy visual theme (modern, minimal, premium) with black/white base, soft non-blue/purple accent, modern typography, and consistent spacing.",
+      "acceptanceCriteria": [
+        "Accent color is used sparingly and consistently (e.g., buttons/links/badges) while preserving black/white dominance.",
+        "Typography is consistent across pages (headings, body, buttons) and optimized for readability on mobile.",
+        "Spacing/layout feels minimal and premium (no cluttered sections; consistent section padding)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define global styles and CSS variables (black/white base with a single soft accent color that is not blue/purple), set typographic defaults, and ensure consistent section spacing; align with existing Tailwind/shadcn token approach."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust theme tokens (if needed) to reflect the chosen soft accent color and ensure typography/spacing utilities support the minimal premium layout consistently across pages."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Centralize page container widths and consistent vertical rhythm (section padding, headings, body text) to enforce theme consistency across all pages/components."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Add and wire generated static image assets (logo, product images, benefit icons, trust badges) under frontend/public/assets/generated and use them across the UI without backend image serving.",
+      "acceptanceCriteria": [
+        "All generated images are committed under frontend/public/assets/generated and referenced via static paths.",
+        "Header/footer show the Zenvy logo asset.",
+        "Product cards and product detail gallery use the generated product images.",
+        "No backend endpoints are used to serve images."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/zenvy-logo.dim_600x200.png",
+          "operation": "create",
+          "description": "Add generated Zenvy wordmark logo asset as a static public file."
+        },
+        {
+          "path": "frontend/public/assets/generated/zenvy-mark.dim_256x256.png",
+          "operation": "create",
+          "description": "Add generated Zenvy icon mark asset as a static public file."
+        },
+        {
+          "path": "frontend/public/assets/generated/product-night-light-1.dim_1600x1200.png",
+          "operation": "create",
+          "description": "Add generated product image 1 as a static public file."
+        },
+        {
+          "path": "frontend/public/assets/generated/product-night-light-2.dim_1600x1200.png",
+          "operation": "create",
+          "description": "Add generated product image 2 as a static public file."
+        },
+        {
+          "path": "frontend/public/assets/generated/product-night-light-3.dim_1600x1200.png",
+          "operation": "create",
+          "description": "Add generated product image 3 as a static public file."
+        },
+        {
+          "path": "frontend/public/assets/generated/benefit-icons-set.dim_1024x256.png",
+          "operation": "create",
+          "description": "Add generated benefit icon set image as a static public file."
+        },
+        {
+          "path": "frontend/public/assets/generated/trust-badges.dim_800x200.png",
+          "operation": "create",
+          "description": "Add generated trust badges image as a static public file."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Reference frontend/public/assets/generated/zenvy-logo.dim_600x200.png (and optionally frontend/public/assets/generated/zenvy-mark.dim_256x256.png for mobile) in the header branding; ensure it remains responsive."
+        },
+        {
+          "path": "frontend/src/components/Footer.tsx",
+          "operation": "modify",
+          "description": "Reference frontend/public/assets/generated/zenvy-logo.dim_600x200.png in the footer branding area."
+        },
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "modify",
+          "description": "Ensure product cards display product images sourced from static paths (e.g., frontend/public/assets/generated/product-night-light-*.dim_1600x1200.png) without routing images through the backend."
+        },
+        {
+          "path": "frontend/src/components/ProductGallery.tsx",
+          "operation": "modify",
+          "description": "Wire the gallery to show multiple static generated product images from frontend/public/assets/generated/product-night-light-1.dim_1600x1200.png, frontend/public/assets/generated/product-night-light-2.dim_1600x1200.png, and frontend/public/assets/generated/product-night-light-3.dim_1600x1200.png."
+        },
+        {
+          "path": "frontend/src/components/BenefitsSection.tsx",
+          "operation": "modify",
+          "description": "Reference frontend/public/assets/generated/benefit-icons-set.dim_1024x256.png for the four benefit icons (Smart Design, Easy to Use, Fast Shipping, Trusted Quality)."
+        },
+        {
+          "path": "frontend/src/components/TrustBadges.tsx",
+          "operation": "modify",
+          "description": "Reference frontend/public/assets/generated/trust-badges.dim_800x200.png for the Secure Payment and Fast Shipping badges near primary purchase actions."
+        }
+      ]
+    }
+  ]
+}

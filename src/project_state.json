@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a modern, high-converting, mobile-first e-commerce website for the brand “Zenvy” with a clean premium black/white aesthetic and soft accent color, including key store pages, product-focused homepage sections, and a detailed product page for the featured night light product.",
+  "architectural_notes": [
+    "Brand: Zenvy; style modern/minimal/premium/clean; primary colors black & white with soft accent.",
+    "Mobile-first layout and UX optimized for mobile shopping and conversions.",
+    "Site pages: Home, Shop/Products, Product Detail, About Us, Contact Us, Shipping Policy, Refund Policy, Privacy Policy, Terms of Service.",
+    "Homepage hero copy fixed: headline “Smart Products for Everyday Living”; subheading “Discover trending, practical products designed to make life easier.”; CTAs “Shop Now” and “Explore Products”.",
+    "Homepage sections: Featured product, Benefits with icons (Smart Design, Easy to Use, Fast Shipping, Trusted Quality), “Trending Now”, footer with social links and policy links.",
+    "Featured product focus: “Zenvy™ Smart Motion Sensor LED Night Light”.",
+    "Product page must include: high-quality image gallery, title+price, benefit-focused description, bullet benefits, Add to Cart + Buy Now, trust badges (Secure Payment, Fast Shipping), simple FAQ."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimal premium wordmark logo reading “Zenvy” with black text on transparent background (zenvy-logo.dim_600x200.png)\n- Minimal icon mark (stylized Z) in black on transparent background (zenvy-mark.dim_256x256.png)\n- Product photo style image of a small motion sensor LED night light in a clean home setting, neutral tones (product-night-light-1.dim_1600x1200.png)\n- Close-up product image showing the night light and sensor detail, clean background (product-night-light-2.dim_1600x1200.png)\n- Lifestyle product image showing soft ambient lighting in a hallway/bedroom scene, minimal aesthetic (product-night-light-3.dim_1600x1200.png)\n- Set of four minimal line icons in black for: Smart Design, Easy to Use, Fast Shipping, Trusted Quality (benefit-icons-set.dim_1024x256.png)\n- Two small trust badge icons in minimal style: Secure Payment and Fast Shipping (trust-badges.dim_800x200.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-site-wide-layout-and-navigation-for-the-zenvy-storefront-including-a-header-with-brand-name-zenvy-primary-navigation-links-home-shop-about-contact-and-a-cart-access-entrypoint-ensure-responsive-mobile-first-behavior-and-consistent-spacing-typography-across-all-pages",
+      "title": "Implement site-wide layout and navigation for the Zenvy storefront, including a header with brand name “Zenvy”, primary navigation links (Home, Shop, About, Contact), and a cart access entrypoint; ensure responsive, mobile-first behavior and consistent spacing/typography across all pages.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-all-required-pages-and-routes-home-shop-products-product-detail-about-us-contact-us-shipping-policy-refund-policy-privacy-policy-terms-of-service-add-a-footer-on-all-pages-with-social-links-and-policy-links-shipping-refund-privacy-terms",
+      "title": "Create all required pages and routes: Home, Shop/Products, Product Detail, About Us, Contact Us, Shipping Policy, Refund Policy, Privacy Policy, Terms of Service; add a footer on all pages with social links and policy links (Shipping, Refund, Privacy, Terms).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-home-page-to-match-the-provided-marketing-structure-hero-section-with-headline-smart-products-for-everyday-living-subheading-discover-trending-practical-products-designed-to-make-life-easier-and-two-cta-buttons-labeled-shop-now-and-explore-products-that-navigate-to-the-shop-products-page-include-a-featured-product-section-a-benefits-section-with-four-icon-items-smart-design-easy-to-use-fast-shipping-trusted-quality-a-trending-now-product-section-and-a-clean-footer-area",
+      "title": "Build the Home page to match the provided marketing structure: hero section with headline “Smart Products for Everyday Living”, subheading “Discover trending, practical products designed to make life easier.”, and two CTA buttons labeled “Shop Now” and “Explore Products” that navigate to the Shop/Products page; include a featured product section, a benefits section with four icon items (Smart Design, Easy to Use, Fast Shipping, Trusted Quality), a “Trending Now” product section, and a clean footer area.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-shop-products-listing-page-that-displays-a-grid-list-of-products-with-image-name-price-and-a-link-button-to-view-the-product-detail-page-include-basic-sorting-or-filtering-ui-only-if-it-can-be-done-without-adding-new-user-requirements-otherwise-keep-it-minimal-and-clean",
+      "title": "Implement a Shop/Products listing page that displays a grid/list of products with image, name, price, and a link/button to view the product detail page; include basic sorting or filtering UI only if it can be done without adding new user requirements (otherwise keep it minimal and clean).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-product-detail-page-for-the-featured-product-zenvy-smart-motion-sensor-led-night-light-including-high-quality-image-gallery-product-title-and-price-a-short-benefit-focused-description-bullet-benefits-motion-activated-lighting-hands-free-convenience-soft-eye-friendly-led-easy-installation-energy-efficient-clear-add-to-cart-and-buy-now-buttons-trust-badges-secure-payment-fast-shipping-and-a-simple-faq-section",
+      "title": "Create the Product Detail page for the featured product “Zenvy™ Smart Motion Sensor LED Night Light” including: high-quality image gallery, product title and price, a short benefit-focused description, bullet benefits (Motion-activated lighting; Hands-free convenience; Soft, eye-friendly LED; Easy installation; Energy efficient), clear “Add to Cart” and “Buy Now” buttons, trust badges (Secure Payment, Fast Shipping), and a simple FAQ section.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-minimal-cart-system-that-supports-adding-items-adjusting-quantity-removing-items-and-persisting-cart-state-across-refresh-client-side-persistence-is-acceptable-include-a-cart-page-or-cart-drawer-that-is-reachable-from-the-header-cart-entrypoint",
+      "title": "Implement a minimal cart system that supports: adding items, adjusting quantity, removing items, and persisting cart state across refresh (client-side persistence is acceptable); include a cart page or cart drawer that is reachable from the header cart entrypoint.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-about-us-page-content-describing-zenvy-as-a-modern-e-commerce-brand-focused-on-smart-useful-and-affordable-products-for-everyday-life-using-a-clean-premium-layout-and-mobile-friendly-typography",
+      "title": "Build the About Us page content describing Zenvy as a modern e-commerce brand focused on smart, useful, and affordable products for everyday life, using a clean, premium layout and mobile-friendly typography.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-contact-us-page-with-a-simple-contact-form-name-email-message-and-a-clear-success-state-store-submissions-via-the-backend-and-provide-an-admin-readable-query-endpoint-no-authentication-required-unless-already-present-in-the-template",
+      "title": "Build the Contact Us page with a simple contact form (name, email, message) and a clear success state; store submissions via the backend and provide an admin-readable query endpoint (no authentication required unless already present in the template).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-shipping-policy-refund-policy-privacy-policy-and-terms-of-service-pages-with-professional-plain-english-policy-text-appropriate-for-a-small-e-commerce-brand-ensure-each-page-is-linked-from-the-footer-and-uses-consistent-typography-and-spacing",
+      "title": "Create the Shipping Policy, Refund Policy, Privacy Policy, and Terms of Service pages with professional, plain-English policy text appropriate for a small e-commerce brand; ensure each page is linked from the footer and uses consistent typography and spacing.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-visual-theme-for-zenvy-that-matches-modern-minimal-premium-clean-primary-palette-black-white-with-a-single-soft-accent-color-not-blue-purple-modern-fonts-plenty-of-white-space-professional-and-trustworthy-look-ensure-consistent-use-of-the-theme-across-all-pages-and-components",
+      "title": "Apply a coherent visual theme for Zenvy that matches: modern, minimal, premium, clean; primary palette black & white with a single soft accent color (not blue/purple); modern fonts; plenty of white space; professional and trustworthy look; ensure consistent use of the theme across all pages and components.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-image-assets-for-the-zenvy-brand-and-featured-product-store-them-under-frontend-public-assets-generated-and-use-them-throughout-the-ui-logo-in-header-footer-product-images-in-cards-and-gallery-and-any-lightweight-decorative-visuals-without-routing-images-through-the-backend",
+      "title": "Add generated static image assets for the Zenvy brand and featured product, store them under frontend/public/assets/generated, and use them throughout the UI (logo in header/footer, product images in cards and gallery, and any lightweight decorative visuals) without routing images through the backend.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create Home page with hero copy, CTAs, featured product, benefits with icons, Trending Now section, and footer with social + policy links",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Create Shop / Products listing page",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Create Product Detail page for “Zenvy™ Smart Motion Sensor LED Night Light” with image gallery, pricing, benefits, Add to Cart/Buy Now, trust badges, and FAQ",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Create About Us page describing Zenvy as a modern brand for smart, useful, affordable everyday products",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Create Contact Us page",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Create Shipping Policy page",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Create Refund Policy page",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Create Privacy Policy page",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Create Terms of Service page",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Apply modern minimal premium branding (black/white + soft accent), modern fonts, lots of whitespace, professional/trustworthy feel, optimized for mobile shopping",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Provide a backend product catalog API in the single Motoko actor to serve product data used by Home/Shop/Product pages, including at minimum the featured product with fields needed for the UI (id/slug, name, price, description, benefits bullets, image URLs, and FAQ entries).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Zenvy",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

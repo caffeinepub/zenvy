@@ -1,0 +1,241 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-site-wide-layout-and-navigation-for-the-zenvy-storefront-including-a-header-with-brand-name-zenvy-primary-navigation-links-home-shop-about-contact-and-a-cart-access-entrypoint-ensure-responsive-mobile-first-behavior-and-consistent-spacing-typography-across-all-pages",
+      "featureTitle": "Implement site-wide layout and navigation for the Zenvy storefront, including a header with brand name “Zenvy”, primary navigation links (Home, Shop, About, Contact), and a cart access entrypoint; ensure responsive, mobile-first behavior and consistent spacing/typography across all pages.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/cart/useCart.ts",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/Layout.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-all-required-pages-and-routes-home-shop-products-product-detail-about-us-contact-us-shipping-policy-refund-policy-privacy-policy-terms-of-service-add-a-footer-on-all-pages-with-social-links-and-policy-links-shipping-refund-privacy-terms",
+      "featureTitle": "Create all required pages and routes: Home, Shop/Products, Product Detail, About Us, Contact Us, Shipping Policy, Refund Policy, Privacy Policy, Terms of Service; add a footer on all pages with social links and policy links (Shipping, Refund, Privacy, Terms).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Footer.tsx",
+        "frontend/src/pages/AboutPage.tsx",
+        "frontend/src/pages/ContactPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/PrivacyPolicyPage.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx",
+        "frontend/src/pages/RefundPolicyPage.tsx",
+        "frontend/src/pages/ShippingPolicyPage.tsx",
+        "frontend/src/pages/ShopPage.tsx",
+        "frontend/src/pages/TermsOfServicePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-home-page-to-match-the-provided-marketing-structure-hero-section-with-headline-smart-products-for-everyday-living-subheading-discover-trending-practical-products-designed-to-make-life-easier-and-two-cta-buttons-labeled-shop-now-and-explore-products-that-navigate-to-the-shop-products-page-include-a-featured-product-section-a-benefits-section-with-four-icon-items-smart-design-easy-to-use-fast-shipping-trusted-quality-a-trending-now-product-section-and-a-clean-footer-area",
+      "featureTitle": "Build the Home page to match the provided marketing structure: hero section with headline “Smart Products for Everyday Living”, subheading “Discover trending, practical products designed to make life easier.”, and two CTA buttons labeled “Shop Now” and “Explore Products” that navigate to the Shop/Products page; include a featured product section, a benefits section with four icon items (Smart Design, Easy to Use, Fast Shipping, Trusted Quality), a “Trending Now” product section, and a clean footer area.",
+      "files": [
+        "frontend/src/components/BenefitsSection.tsx",
+        "frontend/src/components/ProductCard.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-shop-products-listing-page-that-displays-a-grid-list-of-products-with-image-name-price-and-a-link-button-to-view-the-product-detail-page-include-basic-sorting-or-filtering-ui-only-if-it-can-be-done-without-adding-new-user-requirements-otherwise-keep-it-minimal-and-clean",
+      "featureTitle": "Implement a Shop/Products listing page that displays a grid/list of products with image, name, price, and a link/button to view the product detail page; include basic sorting or filtering UI only if it can be done without adding new user requirements (otherwise keep it minimal and clean).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ProductGrid.tsx",
+        "frontend/src/pages/ShopPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-the-product-detail-page-for-the-featured-product-zenvy-smart-motion-sensor-led-night-light-including-high-quality-image-gallery-product-title-and-price-a-short-benefit-focused-description-bullet-benefits-motion-activated-lighting-hands-free-convenience-soft-eye-friendly-led-easy-installation-energy-efficient-clear-add-to-cart-and-buy-now-buttons-trust-badges-secure-payment-fast-shipping-and-a-simple-faq-section",
+      "featureTitle": "Create the Product Detail page for the featured product “Zenvy™ Smart Motion Sensor LED Night Light” including: high-quality image gallery, product title and price, a short benefit-focused description, bullet benefits (Motion-activated lighting; Hands-free convenience; Soft, eye-friendly LED; Easy installation; Energy efficient), clear “Add to Cart” and “Buy Now” buttons, trust badges (Secure Payment, Fast Shipping), and a simple FAQ section.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/cart/useCart.ts",
+        "frontend/src/components/FAQAccordion.tsx",
+        "frontend/src/components/ProductGallery.tsx",
+        "frontend/src/components/TrustBadges.tsx",
+        "frontend/src/pages/CheckoutPlaceholderPage.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-minimal-cart-system-that-supports-adding-items-adjusting-quantity-removing-items-and-persisting-cart-state-across-refresh-client-side-persistence-is-acceptable-include-a-cart-page-or-cart-drawer-that-is-reachable-from-the-header-cart-entrypoint",
+      "featureTitle": "Implement a minimal cart system that supports: adding items, adjusting quantity, removing items, and persisting cart state across refresh (client-side persistence is acceptable); include a cart page or cart drawer that is reachable from the header cart entrypoint.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/cart/useCart.ts",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/pages/CartPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-about-us-page-content-describing-zenvy-as-a-modern-e-commerce-brand-focused-on-smart-useful-and-affordable-products-for-everyday-life-using-a-clean-premium-layout-and-mobile-friendly-typography",
+      "featureTitle": "Build the About Us page content describing Zenvy as a modern e-commerce brand focused on smart, useful, and affordable products for everyday life, using a clean, premium layout and mobile-friendly typography.",
+      "files": [
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/pages/AboutPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-contact-us-page-with-a-simple-contact-form-name-email-message-and-a-clear-success-state-store-submissions-via-the-backend-and-provide-an-admin-readable-query-endpoint-no-authentication-required-unless-already-present-in-the-template",
+      "featureTitle": "Build the Contact Us page with a simple contact form (name, email, message) and a clear success state; store submissions via the backend and provide an admin-readable query endpoint (no authentication required unless already present in the template).",
+      "files": [
+        "frontend/src/pages/ContactPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-the-shipping-policy-refund-policy-privacy-policy-and-terms-of-service-pages-with-professional-plain-english-policy-text-appropriate-for-a-small-e-commerce-brand-ensure-each-page-is-linked-from-the-footer-and-uses-consistent-typography-and-spacing",
+      "featureTitle": "Create the Shipping Policy, Refund Policy, Privacy Policy, and Terms of Service pages with professional, plain-English policy text appropriate for a small e-commerce brand; ensure each page is linked from the footer and uses consistent typography and spacing.",
+      "files": [
+        "frontend/src/components/Footer.tsx",
+        "frontend/src/pages/PrivacyPolicyPage.tsx",
+        "frontend/src/pages/RefundPolicyPage.tsx",
+        "frontend/src/pages/ShippingPolicyPage.tsx",
+        "frontend/src/pages/TermsOfServicePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-coherent-visual-theme-for-zenvy-that-matches-modern-minimal-premium-clean-primary-palette-black-white-with-a-single-soft-accent-color-not-blue-purple-modern-fonts-plenty-of-white-space-professional-and-trustworthy-look-ensure-consistent-use-of-the-theme-across-all-pages-and-components",
+      "featureTitle": "Apply a coherent visual theme for Zenvy that matches: modern, minimal, premium, clean; primary palette black & white with a single soft accent color (not blue/purple); modern fonts; plenty of white space; professional and trustworthy look; ensure consistent use of the theme across all pages and components.",
+      "files": [
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-generated-static-image-assets-for-the-zenvy-brand-and-featured-product-store-them-under-frontend-public-assets-generated-and-use-them-throughout-the-ui-logo-in-header-footer-product-images-in-cards-and-gallery-and-any-lightweight-decorative-visuals-without-routing-images-through-the-backend",
+      "featureTitle": "Add generated static image assets for the Zenvy brand and featured product, store them under frontend/public/assets/generated, and use them throughout the UI (logo in header/footer, product images in cards and gallery, and any lightweight decorative visuals) without routing images through the backend.",
+      "files": [
+        "frontend/src/components/BenefitsSection.tsx",
+        "frontend/src/components/Footer.tsx",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/ProductCard.tsx",
+        "frontend/src/components/ProductGallery.tsx",
+        "frontend/src/components/TrustBadges.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
